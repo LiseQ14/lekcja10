@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Efekty i animacje jQuery</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        #box {
+            width: 80px;
+            height: 80px;
+            background-color: steelblue;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        #obrazek {
+            width: 150px;
+            display: none;
+        }
+
+        #akapit {
+            width: 250px;
+            background: #eee;
+            padding: 10px;
+            display: none;
+        }
+
+        .container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Testowanie efektów: show(), hide(), toggle()</h2>
+
+    <div id="divTest" class="container" style="width:150px;height:50px;background:#ddd;">
+        To jest DIV
+    </div>
+
+    <button id="showBtn">Pokaż</button>
+    <button id="hideBtn">Ukryj</button>
+    <button id="toggleBtn">Toggle</button>
+
+    <hr>
+
+    <h2>Efekty fadeIn() / fadeOut() – obrazek</h2>
+
+    <img id="obrazek" src="https://picsum.photos/200/200" alt="Obrazek">
+
+    <button id="fadeInBtn">fadeIn</button>
+    <button id="fadeOutBtn">fadeOut</button>
+
+    <hr>
+
+    <h2>Efekty slideDown() / slideUp() – akapit</h2>
+
+    <p id="akapit">To jest akapit testowy do animacji slide.</p>
+
+    <button id="slideDownBtn">slideDown</button>
+    <button id="slideUpBtn">slideUp</button>
+
+    <hr>
+
+    <h2>Animacja – przesuwanie kwadratu</h2>
+
+    <div id="box"></div>
+    <button id="animateBtn">Animuj</button>
+
+    <script>
+        // SHOW / HIDE / TOGGLE
+        $("#showBtn").click(function () {
+            $("#divTest").show();
+        });
+
+        $("#hideBtn").click(function () {
+            $("#divTest").hide();
+        });
+
+        $("#toggleBtn").click(function () {
+            $("#divTest").toggle();
+        });
+
+        // FADE IN / FADE OUT
+        $("#fadeInBtn").click(function () {
+            $("#obrazek").fadeIn(600);
+        });
+
+        $("#fadeOutBtn").click(function () {
+            $("#obrazek").fadeOut(600);
+        });
+
+        // SLIDE DOWN / SLIDE UP
+        $("#slideDownBtn").click(function () {
+            $("#akapit").slideDown(600);
+        });
+
+        $("#slideUpBtn").click(function () {
+            $("#akapit").slideUp(600);
+        });
+
+        // ANIMACJA – przesuwanie + zmiana koloru + zmiana rozmiaru
+        $("#animateBtn").click(function () {
+            $("#box").animate(
+                {
+                    left: "250px",
+                    width: "120px",
+                    height: "120px"
+                },
+                1000
+            ).css("background-color", "tomato");
+        });
+    </script>
+
+</body>
+
+</html>
